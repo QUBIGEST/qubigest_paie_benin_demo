@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue Liste -->
+    <record id="view_paie_demo_list" model="ir.ui.view">
+        <field name="name">octetbleu.paie.demo.list</field>
+        <field name="model">octetbleu.paie.demo</field>
+        <field name="arch" type="xml">
+            <list string="Paie Démo">
+                <field name="name" />
+                <field name="employee_name" />
+                <field name="salaire_brut" />
+                <field name="salaire_net" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Vue Formulaire -->
+    <record id="view_paie_demo_form" model="ir.ui.view">
+        <field name="name">octetbleu.paie.demo.form</field>
+        <field name="model">octetbleu.paie.demo</field>
+        <field name="arch" type="xml">
+            <form string="Paie Démo">
+                <header>
+                    <button name="action_valider" string="Valider" type="object"
+                        class="oe_highlight" invisible="state == 'done'" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="employee_name" />
+                        </group>
+                        <group>
+                            <field name="salaire_base" />
+                            <field name="prime" />
+                        </group>
+                    </group>
+                    <group>
+                        <field name="salaire_brut" readonly="1" />
+                        <field name="retenue_demo" readonly="1" />
+                        <field name="salaire_net" readonly="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_paie_demo" model="ir.actions.act_window">
+        <field name="name">Paie Démo</field>
+        <field name="res_model">octetbleu.paie.demo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_octetbleu_root" name="OCTETBLEU" />
+    <menuitem id="menu_paie_demo" name="Paie Démo" parent="menu_octetbleu_root"
+        action="action_paie_demo" />
+</odoo>
